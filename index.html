@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="CODIFY is a modern programming learning platform where students can explore courses, practice coding and track their learning progress.">
+
+    <meta name="keywords" content="CODIFY, Programming, Web Development, Coding Courses, HTML, CSS, JavaScript">
+
+    <meta name="author" content="Riju">
+
+    <meta name="theme-color" content="#080d18">
+
+    <title>CODIFY — Learn. Build. Grow.</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23806cff'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#" class="logo">CODI<span>FY.</span></a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#playground">Playground</a>
+            <a href="#dashboard">Dashboard</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="btn btn-outline" id="loginBtn">Login</button>
+            <button class="btn btn-primary" id="signupBtn">Get Started</button>
+            <div class="nav-user hidden" id="navUser">
+                <span id="navUserName"></span>
+                <button class="btn btn-outline btn-small" id="logoutBtn">Logout</button>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="tag">YOUR CODING JOURNEY STARTS HERE</div>
+            <h1>Learn to Code.<br><span>Build Your Future.</span></h1>
+            <p>
+                Master programming with practical courses, interactive coding
+                playgrounds and a learning experience designed for your success.
+            </p>
+            <div class="hero-buttons">
+                <a href="#courses" class="btn btn-primary">Explore Courses →</a>
+                <a href="#playground" class="btn btn-outline">Try Playground</a>
+            </div>
+
+            <div class="hero-stats">
+                <div><h3>6+</h3><p>Courses</p></div>
+                <div><h3>100%</h3><p>Practical Learning</p></div>
+                <div><h3>24/7</h3><p>Learn Anytime</p></div>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="editor-top">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span>main.js</span>
+            </div>
+            <pre><code><span class="code-purple">const</span> future = {
+  skills: <span class="code-green">"Programming"</span>,
+  mindset: <span class="code-green">"Growth"</span>,
+  goal: <span class="code-green">"Success"</span>
+};
+
+<span class="code-purple">function</span> startJourney() {
+  <span class="code-purple">return</span> <span class="code-green">"Keep Building!"</span>;
+}
+
+console.log(startJourney());</code></pre>
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="section" id="courses">
+        <div class="section-heading">
+            <div class="tag">LEARN SOMETHING NEW</div>
+            <h2>Explore Our <span>Courses</span></h2>
+            <p>Choose your path and start building your skills.</p>
+        </div>
+
+        <div class="course-controls">
+            <input type="text" id="searchInput" placeholder="Search courses...">
+            <select id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Programming">Programming</option>
+                <option value="Web Development">Web Development</option>
+            </select>
+            <button class="btn btn-outline" id="showSavedBtn">♡ Saved Courses</button>
+        </div>
+
+        <div class="course-grid" id="courseGrid"></div>
+        <p class="empty-message hidden" id="emptyCourses">No courses found.</p>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="section dashboard-section" id="dashboard">
+        <div class="section-heading">
+            <div class="tag">YOUR PERSONAL SPACE</div>
+            <h2>Learning <span>Dashboard</span></h2>
+            <p>Track your learning journey and manage your courses.</p>
+        </div>
+
+        <div class="dashboard-login" id="dashboardLogin">
+            <h3>Login to access your dashboard</h3>
+            <p>Your enrolled courses and learning progress will appear here.</p>
+            <button class="btn btn-primary" id="dashboardLoginBtn">Login Now</button>
+        </div>
+
+        <div id="dashboardContent" class="hidden">
+            <div class="welcome-card">
+                <div>
+                    <span class="tag">WELCOME BACK</span>
+                    <h2>Hello, <span id="dashboardName">Student</span> 👋</h2>
+                    <p>Keep learning. Keep growing.</p>
+                </div>
+                <button class="btn btn-outline" id="editProfileBtn">Edit Profile</button>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <span>📚</span>
+                    <h3 id="enrolledCount">0</h3>
+                    <p>Enrolled Courses</p>
+                </div>
+                <div class="stat-card">
+                    <span>⭐</span>
+                    <h3 id="completedCount">0</h3>
+                    <p>Completed Courses</p>
+                </div>
+                <div class="stat-card">
+                    <span>❤️</span>
+                    <h3 id="savedCount">0</h3>
+                    <p>Saved Courses</p>
+                </div>
+                <div class="stat-card">
+                    <span>📈</span>
+                    <h3 id="overallProgress">0%</h3>
+                    <p>Overall Progress</p>
+                </div>
+            </div>
+
+            <div class="dashboard-panel">
+                <div class="panel-heading">
+                    <h3>My Enrolled Courses</h3>
+                    <span class="panel-label">YOUR LEARNING</span>
+                </div>
+                <div id="enrolledCoursesList" class="enrolled-list"></div>
+            </div>
+
+            <div class="dashboard-panel">
+                <div class="panel-heading">
+                    <h3>Saved Courses</h3>
+                    <span class="panel-label">YOUR BOOKMARKS</span>
+                </div>
+                <div id="savedCoursesList" class="saved-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section class="section playground-section" id="playground">
+        <div class="section-heading">
+            <div class="tag">PRACTICE MAKES PERFECT</div>
+            <h2>Online Code <span>Playground</span></h2>
+            <p>Write HTML, CSS and JavaScript. See the result instantly.</p>
+        </div>
+
+        <div class="playground">
+            <div class="code-editors">
+                <div class="editor-box">
+                    <label>HTML</label>
+                    <textarea id="htmlCode" spellcheck="false"><h1>Hello CODIFY!</h1>
+<p>Start building something amazing.</p>
+<button onclick="alert('Welcome to CODIFY!')">Click Me</button></textarea>
+                </div>
+
+                <div class="editor-box">
+                    <label>CSS</label>
+                    <textarea id="cssCode" spellcheck="false">body {
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+    background: #101827;
+    color: white;
+}
+
+h1 {
+    color: #8b7cff;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #7965ff;
+    color: white;
+    cursor: pointer;
+}</textarea>
+                </div>
+
+                <div class="editor-box">
+                    <label>JavaScript</label>
+                    <textarea id="jsCode" spellcheck="false">console.log("Welcome to CODIFY!");</textarea>
+                </div>
+            </div>
+
+            <div class="playground-actions">
+                <button class="btn btn-primary" id="runCode">▶ Run Code</button>
+                <button class="btn btn-outline" id="resetCode">Reset</button>
+                <button class="btn btn-outline" id="copyCode">Copy HTML</button>
+            </div>
+
+            <div class="preview-heading">LIVE PREVIEW</div>
+            <iframe id="preview" title="Code preview" sandbox="allow-scripts"></iframe>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#" class="logo">CODI<span>FY.</span></a>
+        <p>Learn. Build. Grow. Your coding journey starts here.</p>
+        <p class="copyright">© 2026 CODIFY. Built with passion for learning.</p>
+    </footer>
+
+    <!-- AUTH MODAL -->
+    <div class="modal hidden" id="authModal">
+        <div class="modal-box">
+            <button class="close-btn" id="closeAuth">×</button>
+            <div class="tag">WELCOME TO CODIFY</div>
+            <h2 id="authTitle">Create Account</h2>
+            <p id="authSubtitle">Start your coding journey today.</p>
+
+            <form id="authForm">
+                <input type="text" id="authName" placeholder="Full Name">
+                <input type="email" id="authEmail" placeholder="Email Address" required>
+                <input type="password" id="authPassword" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary full-width" id="authSubmit">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="switch-auth">
+                <span id="switchText">Already have an account?</span>
+                <button id="switchAuthBtn">Login</button>
+            </p>
+            <p id="authMessage" class="form-message"></p>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div class="modal hidden" id="profileModal">
+        <div class="modal-box">
+            <button class="close-btn" id="closeProfile">×</button>
+            <div class="tag">ACCOUNT SETTINGS</div>
+            <h2>Edit Profile</h2>
+            <p>Update your account information.</p>
+
+            <form id="profileForm">
+                <input type="text" id="profileName" placeholder="Full Name" required>
+                <input type="email" id="profileEmail" placeholder="Email Address" required>
+                <button type="submit" class="btn btn-primary full-width">Save Changes</button>
+            </form>
+            <p id="profileMessage" class="form-message"></p>
+        </div>
+    </div>
+
+    <!-- COURSE MODAL -->
+    <div class="modal hidden" id="courseModal">
+        <div class="modal-box">
+            <button class="close-btn" id="closeCourse">×</button>
+            <div class="tag">COURSE DETAILS</div>
+            <h2 id="courseModalTitle">Course Name</h2>
+            <p id="courseModalDescription"></p>
+            <p id="courseModalLevel" class="course-level"></p>
+            <button class="btn btn-primary full-width" id="courseEnrollBtn">Enroll Now</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
