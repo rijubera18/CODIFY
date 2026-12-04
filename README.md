@@ -30,7 +30,7 @@ students explore programming and improve their coding skills.
 
 ## Developer
 
-Your Name
+Riju
 
 ## Purpose
 
